@@ -13,6 +13,10 @@ public class SolicitacaoNota {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "empresa_emitente_id")
+    private EmpresaEmitente empresaEmitente;
+
     @Column(nullable = false, unique = true, length = 64)
     private String token;
 
@@ -84,8 +88,12 @@ public class SolicitacaoNota {
         return id;
     }
 
-    public void setId(UUID id) {
-        this.id = id;
+    public EmpresaEmitente getEmpresaEmitente() {
+        return empresaEmitente;
+    }
+
+    public void setEmpresaEmitente(EmpresaEmitente empresaEmitente) {
+        this.empresaEmitente = empresaEmitente;
     }
 
     public String getToken() {

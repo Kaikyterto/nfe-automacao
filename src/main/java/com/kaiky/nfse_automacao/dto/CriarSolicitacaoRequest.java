@@ -7,8 +7,12 @@ import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
+import java.util.UUID;
 
 public record CriarSolicitacaoRequest(
+        @NotNull(message = "A empresa emitente é obrigatória")
+        UUID empresaEmitenteId,
+
         @NotBlank(message = "A descrição do serviço é obrigatória")
         @Size(max = 2000, message = "A descrição deve ter no máximo 2000 caracteres")
         String servicoDescricao,

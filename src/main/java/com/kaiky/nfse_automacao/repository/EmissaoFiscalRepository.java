@@ -15,10 +15,13 @@ public interface EmissaoFiscalRepository extends JpaRepository<EmissaoFiscal, UU
 
     List<EmissaoFiscal> findBySolicitacaoIdOrderByCreatedAtDesc(UUID solicitacaoId);
 
+    Optional<EmissaoFiscal> findTopBySolicitacaoIdOrderByCreatedAtDesc(UUID solicitacaoId);
+
     @Query("""
             SELECT e
             FROM EmissaoFiscal e
-            JOIN FETCH e.solicitacao
+            JOIN FETCH e.solicitacao s
+            LEFT JOIN FETCH s.empresaEmitente
             WHERE e.referenciaExterna = :referenciaExterna
             """)
     Optional<EmissaoFiscal> findByReferenciaExternaComSolicitacao(
