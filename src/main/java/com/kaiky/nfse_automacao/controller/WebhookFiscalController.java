@@ -15,11 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/webhooks/nfse")
 public class WebhookFiscalController {
 
-    private final ObjectMapper objectMapper;
-
-    public WebhookFiscalController(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
-    }
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @PostMapping("/{provedor}")
     public ResponseEntity<?> receber(
